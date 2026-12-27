@@ -1,0 +1,1473 @@
+/* ==========================================================
+   CASHDROP TABLE — isolated styles (cashdrop- prefix)
+   Bootstrap and Tailwind are loaded without sharing component
+   styles. Tailwind utilities use the tw- prefix and no preflight.
+   ========================================================== */
+
+:root {
+  --cashdrop-navy: #10213a;
+  --cashdrop-navy-2: #142943;
+  --cashdrop-gold: #f5b942;
+  --cashdrop-gold-light: #ffe6b3;
+  --cashdrop-line: #e5e7eb;
+  --cashdrop-row-alt: #f4f5f7;
+  --cashdrop-ink: #090d15;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  min-height: 100%;
+  background: #f5f7fa;
+}
+
+body {
+  padding: 18px;
+  color: var(--cashdrop-ink);
+  font-family: "Poppins", Arial, sans-serif;
+}
+
+.cashdrop-shell {
+  position: relative;
+  width: min(100%, 1500px);
+  margin: 0 auto;
+  overflow: hidden;
+  background: #fff;
+  border: 1px solid #d9dee6;
+  border-radius: 28px;
+  box-shadow: 0 12px 20px rgba(16, 33, 58, .14), 0 3px 5px rgba(16, 33, 58, .08);
+  padding-bottom: 15px;
+}
+
+.cashdrop-banner {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+  gap: clamp(18px, 2.2vw, 36px);
+  height: clamp(104px, 8.15vw, 125px);
+  padding: 0 clamp(28px, 3vw, 46px);
+  overflow: hidden;
+  color: #fff;
+  background: var(--cashdrop-navy);
+}
+
+.cashdrop-banner::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: linear-gradient(115deg, rgba(255,255,255,.035), transparent 36%, rgba(0,0,0,.16));
+}
+
+.cashdrop-crown {
+  flex: 0 0 clamp(78px, 7.2vw, 110px);
+  width: clamp(78px, 7.2vw, 110px);
+  height: clamp(76px, 6.9vw, 105px);
+  display: grid;
+  place-items: center;
+  color: #10151e;
+  background: linear-gradient(135deg, #ffe4a0, #f4b83e);
+  border-radius: 0 0 13px 13px;
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,.2);
+}
+
+.cashdrop-crown i {
+  font-size: clamp(39px, 3.6vw, 55px);
+  line-height: 1;
+}
+
+.cashdrop-title-divider {
+  flex: 0 0 3px;
+  height: 54%;
+  background: #f6e3b9;
+  opacity: .9;
+}
+
+.cashdrop-title {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: .28em;
+  margin: 0;
+  white-space: nowrap;
+  font-family: "Montserrat", sans-serif;
+  font-size: clamp(25px, 3.75vw, 57px);
+  line-height: 1;
+  font-weight: 900;
+  letter-spacing: -.045em;
+}
+
+.cashdrop-title span { color: #fff; }
+.cashdrop-title strong {
+  color: var(--cashdrop-gold);
+  font-weight: 900;
+}
+
+.cashdrop-banner-stripes {
+  position: absolute;
+  top: 0;
+  right: -1px;
+  width: clamp(115px, 15vw, 230px);
+  height: 100%;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.cashdrop-banner-stripes span {
+  position: absolute;
+  top: -35%;
+  height: 170%;
+  transform: skewX(-39deg);
+}
+
+.cashdrop-banner-stripes span:nth-child(1) {
+  right: 90px;
+  width: 17px;
+  background: #26364a;
+}
+.cashdrop-banner-stripes span:nth-child(2) {
+  right: 45px;
+  width: 28px;
+  background: #8b5b12;
+}
+.cashdrop-banner-stripes span:nth-child(3) {
+  right: 0;
+  width: 53px;
+  background: #f5b942;
+}
+
+.cashdrop-table-wrap {
+  width: calc(100% - 20px);
+  margin: 23px auto 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+  border-radius: 23px 23px 0 0;
+  scrollbar-width: thin;
+  scrollbar-color: #c9a04b #f0f1f3;
+}
+
+.cashdrop-table {
+  width: 100%;
+  min-width: 1120px;
+  table-layout: fixed;
+  border-collapse: separate;
+  border-spacing: 0;
+  margin: 0;
+  font-family: "Poppins", Arial, sans-serif;
+}
+
+.cashdrop-table .col-no { width: 7%; }
+.cashdrop-table .col-phone { width: 22%; }
+.cashdrop-table .col-amount { width: 23%; }
+.cashdrop-table .col-date { width: 25%; }
+.cashdrop-table .col-status { width: 23%; }
+
+.cashdrop-table thead th {
+  height: 80px;
+  padding: 10px 12px;
+  color: #fff;
+  background: var(--cashdrop-navy-2);
+  border-right: 2px solid rgba(255,255,255,.13);
+  text-align: center;
+  vertical-align: middle;
+  font-size: clamp(19px, 2.05vw, 29px);
+  line-height: 1.15;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.cashdrop-table thead th:first-child { border-top-left-radius: 17px; }
+.cashdrop-table thead th:last-child {
+  border-top-right-radius: 17px;
+  border-right: 0;
+}
+
+.th-content {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 13px;
+}
+
+.th-content i {
+  flex: 0 0 auto;
+  font-size: 1.22em;
+  line-height: 1;
+}
+
+.cashdrop-table tbody td {
+  height: 86px;
+  padding: 8px 12px;
+  color: var(--cashdrop-ink);
+  background: #fff;
+  border-right: 1px solid var(--cashdrop-line);
+  border-bottom: 1px solid var(--cashdrop-line);
+  text-align: center;
+  vertical-align: middle;
+  font-size: clamp(20px, 2.05vw, 31px);
+  line-height: 1.15;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.cashdrop-table tbody tr:nth-child(even) td { background: var(--cashdrop-row-alt); }
+.cashdrop-table tbody td:last-child { border-right: 0; }
+.cashdrop-table tbody td:first-child { font-weight: 800; }
+
+.cashdrop-phone-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  max-width: 100%;
+  padding: 8px clamp(14px, 2.2vw, 34px);
+  color: #080b10;
+  background: var(--cashdrop-gold-light);
+  border: 1px solid rgba(225, 171, 75, .18);
+  border-radius: 999px;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.45);
+  font-size: clamp(19px, 2.05vw, 30px);
+  line-height: 1.15;
+  font-weight: 900;
+  letter-spacing: -.035em;
+  white-space: nowrap;
+}
+
+.cashdrop-amount {
+  font-weight: 800;
+  letter-spacing: -.035em;
+}
+
+.cashdrop-date {
+  font-size: clamp(18px, 1.85vw, 27px);
+  font-weight: 600;
+  letter-spacing: -.035em;
+}
+
+.cashdrop-status {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-width: 0;
+  width: min(100%, 285px);
+  min-height: 56px;
+  padding: 8px 13px;
+  border-radius: 999px;
+  font-size: clamp(16px, 1.65vw, 23px);
+  line-height: 1.1;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.cashdrop-status i { font-size: 1.22em; line-height: 1; }
+.cashdrop-status.is-claimed { color: #fff; background: #268000; }
+.cashdrop-status.is-pending { color: #111; background: #ffb936; }
+.cashdrop-status.is-expired { color: #fff; background: #c51f26; }
+
+.cashdrop-bottom-accent {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 12px;
+  background: linear-gradient(180deg, #f9d57e 0%, #d99b27 100%);
+  border-radius: 0 0 27px 27px;
+  box-shadow: 0 -1px 0 rgba(255,255,255,.7);
+}
+
+/* ==========================================================
+   COMPACT DESKTOP PROPORTIONS ON PORTRAIT SCREENS
+   Keep the full 5-column desktop table visible while matching
+   the compact height and density of the reference screenshot.
+   ========================================================== */
+@media (max-width: 900px) {
+  body {
+    padding: 8px;
+    overflow-x: hidden;
+  }
+
+  .cashdrop-shell {
+    width: 100%;
+    border-radius: 17px;
+    padding-bottom: 7px;
+  }
+
+  .cashdrop-banner {
+    height: 58px;
+    min-height: 58px;
+    gap: 13px;
+    padding: 0 20px;
+  }
+
+  .cashdrop-crown {
+    flex: 0 0 50px;
+    width: 50px;
+    height: 50px;
+    border-radius: 0 0 7px 7px;
+  }
+
+  .cashdrop-crown i {
+    font-size: 25px;
+  }
+
+  .cashdrop-title-divider {
+    flex: 0 0 2px;
+    height: 62%;
+  }
+
+  .cashdrop-title {
+    gap: .22em;
+    font-size: clamp(14px, 3.5vw, 25px);
+    letter-spacing: -.055em;
+  }
+
+  .cashdrop-banner-stripes {
+    width: 75px;
+  }
+
+  .cashdrop-banner-stripes span:nth-child(1) {
+    right: 43px;
+    width: 8px;
+  }
+  .cashdrop-banner-stripes span:nth-child(2) {
+    right: 19px;
+    width: 13px;
+  }
+  .cashdrop-banner-stripes span:nth-child(3) {
+    width: 23px;
+  }
+
+  .cashdrop-table-wrap {
+    width: calc(100% - 24px);
+    margin: 10px auto 0;
+    overflow: hidden;
+    border-radius: 13px 13px 0 0;
+  }
+
+  .cashdrop-table {
+    width: 100%;
+    min-width: 0;
+    table-layout: fixed;
+    border-spacing: 0;
+  }
+
+  .cashdrop-table .col-no { width: 7%; }
+  .cashdrop-table .col-phone { width: 22%; }
+  .cashdrop-table .col-amount { width: 23%; }
+  .cashdrop-table .col-date { width: 25%; }
+  .cashdrop-table .col-status { width: 23%; }
+
+  .cashdrop-table thead th {
+    height: 37px;
+    padding: 3px 2px;
+    font-size: clamp(7px, 1.55vw, 11px);
+    line-height: 1;
+    letter-spacing: -.045em;
+    border-right-width: 1px;
+  }
+
+  .cashdrop-table thead th:first-child {
+    border-top-left-radius: 10px;
+  }
+  .cashdrop-table thead th:last-child {
+    border-top-right-radius: 10px;
+  }
+
+  .th-content {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    white-space: nowrap;
+  }
+
+  .th-content i {
+    font-size: 1.05em;
+  }
+
+  .cashdrop-table tbody td {
+    height: 37px;
+    padding: 2px 2px;
+    font-size: clamp(8px, 1.55vw, 11px);
+    line-height: 1;
+    letter-spacing: -.045em;
+    white-space: nowrap;
+  }
+
+  .cashdrop-phone-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    max-width: calc(100% - 2px);
+    padding: 4px 3px;
+    font-size: clamp(6px, 1.35vw, 9.5px);
+    line-height: 1;
+    letter-spacing: -.065em;
+    white-space: nowrap;
+  }
+
+  .cashdrop-amount {
+    font-size: clamp(7px, 1.4vw, 10px);
+    line-height: 1;
+    letter-spacing: -.06em;
+    white-space: nowrap;
+  }
+
+  .cashdrop-date {
+    font-size: clamp(6.5px, 1.3vw, 9.5px);
+    line-height: 1;
+    letter-spacing: -.06em;
+    white-space: nowrap;
+  }
+
+  .cashdrop-status {
+    width: calc(100% - 4px);
+    min-height: 23px;
+    gap: 3px;
+    padding: 2px 3px;
+    font-size: clamp(6px, 1.2vw, 8.5px);
+    line-height: 1;
+    letter-spacing: -.055em;
+    white-space: nowrap;
+  }
+
+  .cashdrop-status i {
+    font-size: 1.05em;
+  }
+
+  .cashdrop-bottom-accent {
+    height: 7px;
+    border-radius: 0 0 16px 16px;
+  }
+}
+
+@media (max-width: 380px) {
+  .cashdrop-banner {
+    padding-inline: 12px;
+    gap: 9px;
+  }
+
+  .cashdrop-title {
+    font-size: clamp(11px, 3.35vw, 13px);
+  }
+
+  .cashdrop-table thead th {
+    font-size: 6.3px;
+    padding-inline: 1px;
+  }
+
+  .th-content {
+    gap: 2px;
+  }
+
+  .cashdrop-phone-badge {
+    font-size: 5.8px;
+    padding-inline: 1px;
+  }
+
+  .cashdrop-status {
+    font-size: 5.5px;
+    gap: 1px;
+  }
+}
+
+
+/* ==========================================================
+   FINAL PORTRAIT OVERRIDE — compact desktop-like table
+   This block intentionally uses !important to override earlier
+   mobile rules in this stylesheet and avoid conflicting heights.
+   ========================================================== */
+@media screen and (max-width: 1100px) {
+  html, body {
+    width: 100% !important;
+    max-width: 100% !important;
+    overflow-x: hidden !important;
+  }
+
+  body {
+    padding: 8px !important;
+  }
+
+  .cashdrop-shell {
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 auto !important;
+    padding-bottom: 7px !important;
+    border-radius: 17px !important;
+    overflow: hidden !important;
+  }
+
+  .cashdrop-banner {
+    display: flex !important;
+    height: 58px !important;
+    min-height: 58px !important;
+    max-height: 58px !important;
+    padding: 0 18px !important;
+    gap: 12px !important;
+    overflow: hidden !important;
+  }
+
+  .cashdrop-crown {
+    flex: 0 0 50px !important;
+    width: 50px !important;
+    height: 50px !important;
+    min-width: 50px !important;
+    max-width: 50px !important;
+    border-radius: 0 0 7px 7px !important;
+  }
+
+  .cashdrop-crown i {
+    font-size: 25px !important;
+  }
+
+  .cashdrop-title-divider {
+    flex: 0 0 2px !important;
+    width: 2px !important;
+    height: 60% !important;
+  }
+
+  .cashdrop-title {
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    gap: 4px !important;
+    margin: 0 !important;
+    font-size: clamp(13px, 3.2vw, 23px) !important;
+    line-height: 1 !important;
+    letter-spacing: -0.055em !important;
+    white-space: nowrap !important;
+  }
+
+  .cashdrop-banner-stripes {
+    width: 70px !important;
+    height: 100% !important;
+  }
+
+  .cashdrop-table-wrap {
+    display: block !important;
+    width: calc(100% - 22px) !important;
+    max-width: calc(100% - 22px) !important;
+    margin: 10px auto 0 !important;
+    overflow: hidden !important;
+    border-radius: 13px 13px 0 0 !important;
+  }
+
+  .cashdrop-table {
+    display: table !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    table-layout: fixed !important;
+    border-collapse: separate !important;
+    border-spacing: 0 !important;
+    margin: 0 !important;
+  }
+
+  .cashdrop-table .col-no { width: 7% !important; }
+  .cashdrop-table .col-phone { width: 22% !important; }
+  .cashdrop-table .col-amount { width: 23% !important; }
+  .cashdrop-table .col-date { width: 25% !important; }
+  .cashdrop-table .col-status { width: 23% !important; }
+
+  .cashdrop-table thead tr {
+    height: 37px !important;
+  }
+
+  .cashdrop-table thead th {
+    height: 37px !important;
+    min-height: 37px !important;
+    padding: 2px 1px !important;
+    font-size: 9px !important;
+    line-height: 1 !important;
+    letter-spacing: -0.035em !important;
+    white-space: nowrap !important;
+    text-align: center !important;
+    vertical-align: middle !important;
+    overflow: hidden !important;
+  }
+
+  .th-content {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 3px !important;
+    max-width: 100% !important;
+    white-space: nowrap !important;
+  }
+
+  .th-content i {
+    display: inline-block !important;
+    flex: 0 0 auto !important;
+    font-size: 10px !important;
+  }
+
+  .cashdrop-table tbody tr {
+    height: 38px !important;
+  }
+
+  .cashdrop-table tbody td {
+    height: 38px !important;
+    min-height: 38px !important;
+    padding: 2px 1px !important;
+    font-size: 10px !important;
+    line-height: 1 !important;
+    letter-spacing: -0.04em !important;
+    text-align: center !important;
+    vertical-align: middle !important;
+    white-space: nowrap !important;
+    overflow: hidden !important;
+  }
+
+  .cashdrop-phone-badge {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: auto !important;
+    max-width: calc(100% - 2px) !important;
+    padding: 4px 3px !important;
+    font-size: 8px !important;
+    line-height: 1 !important;
+    letter-spacing: -0.055em !important;
+    white-space: nowrap !important;
+  }
+
+  .cashdrop-amount {
+    display: inline-block !important;
+    font-size: 9px !important;
+    line-height: 1 !important;
+    letter-spacing: -0.055em !important;
+    white-space: nowrap !important;
+  }
+
+  .cashdrop-date {
+    display: inline-block !important;
+    font-size: 8.5px !important;
+    line-height: 1 !important;
+    letter-spacing: -0.055em !important;
+    white-space: nowrap !important;
+  }
+
+  .cashdrop-status {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: calc(100% - 4px) !important;
+    min-width: 0 !important;
+    max-width: calc(100% - 4px) !important;
+    min-height: 23px !important;
+    height: 23px !important;
+    gap: 2px !important;
+    padding: 2px 2px !important;
+    font-size: 7.5px !important;
+    line-height: 1 !important;
+    letter-spacing: -0.045em !important;
+    white-space: nowrap !important;
+    overflow: hidden !important;
+  }
+
+  .cashdrop-status i {
+    flex: 0 0 auto !important;
+    font-size: 9px !important;
+  }
+
+  .cashdrop-bottom-accent {
+    height: 7px !important;
+  }
+}
+
+@media screen and (max-width: 380px) {
+  .cashdrop-banner {
+    padding-left: 11px !important;
+    padding-right: 11px !important;
+    gap: 8px !important;
+  }
+
+  .cashdrop-title {
+    font-size: 12px !important;
+  }
+
+  .cashdrop-table thead th {
+    font-size: 7px !important;
+  }
+
+  .th-content {
+    gap: 2px !important;
+  }
+
+  .th-content i {
+    font-size: 8px !important;
+  }
+
+  .cashdrop-phone-badge {
+    font-size: 6.5px !important;
+    padding: 4px 1px !important;
+  }
+
+  .cashdrop-amount {
+    font-size: 7.5px !important;
+  }
+
+  .cashdrop-date {
+    font-size: 7px !important;
+  }
+
+  .cashdrop-status {
+    font-size: 6.3px !important;
+    gap: 1px !important;
+  }
+}
+
+
+/* ==========================================================
+   ULTRA-COMPACT PORTRAIT — match the short desktop preview
+   Deliberately reduce ALL vertical dimensions by ~45%.
+   ========================================================== */
+@media screen and (max-width: 1100px) {
+  .cashdrop-shell {
+    padding-bottom: 4px !important;
+    border-radius: 12px !important;
+  }
+
+  .cashdrop-banner {
+    height: 32px !important;
+    min-height: 32px !important;
+    max-height: 32px !important;
+    padding: 0 10px !important;
+    gap: 7px !important;
+  }
+
+  .cashdrop-crown {
+    flex: 0 0 28px !important;
+    width: 28px !important;
+    min-width: 28px !important;
+    max-width: 28px !important;
+    height: 28px !important;
+    border-radius: 0 0 4px 4px !important;
+  }
+
+  .cashdrop-crown i {
+    font-size: 15px !important;
+  }
+
+  .cashdrop-title-divider {
+    flex: 0 0 1px !important;
+    width: 1px !important;
+    height: 60% !important;
+  }
+
+  .cashdrop-title {
+    gap: 3px !important;
+    font-size: clamp(9px, 2.45vw, 16px) !important;
+    letter-spacing: -.055em !important;
+  }
+
+  .cashdrop-banner-stripes {
+    width: 43px !important;
+  }
+
+  .cashdrop-banner-stripes span:nth-child(1) {
+    right: 26px !important;
+    width: 5px !important;
+  }
+  .cashdrop-banner-stripes span:nth-child(2) {
+    right: 12px !important;
+    width: 7px !important;
+  }
+  .cashdrop-banner-stripes span:nth-child(3) {
+    width: 13px !important;
+  }
+
+  .cashdrop-table-wrap {
+    width: calc(100% - 14px) !important;
+    margin-top: 6px !important;
+    border-radius: 8px 8px 0 0 !important;
+  }
+
+  .cashdrop-table thead tr,
+  .cashdrop-table thead th {
+    height: 21px !important;
+    min-height: 21px !important;
+  }
+
+  .cashdrop-table thead th {
+    padding: 1px !important;
+    font-size: clamp(5px, 1.35vw, 7px) !important;
+    line-height: 1 !important;
+    letter-spacing: -.045em !important;
+  }
+
+  .th-content {
+    gap: 2px !important;
+  }
+
+  .th-content i {
+    font-size: 7px !important;
+  }
+
+  .cashdrop-table tbody tr,
+  .cashdrop-table tbody td {
+    height: 21px !important;
+    min-height: 21px !important;
+  }
+
+  .cashdrop-table tbody td {
+    padding: 1px !important;
+    font-size: clamp(6px, 1.3vw, 7.5px) !important;
+    line-height: 1 !important;
+    letter-spacing: -.045em !important;
+  }
+
+  .cashdrop-phone-badge {
+    padding: 2px 2px !important;
+    font-size: clamp(4.8px, 1.05vw, 6.5px) !important;
+    line-height: 1 !important;
+    letter-spacing: -.06em !important;
+  }
+
+  .cashdrop-amount {
+    font-size: clamp(5px, 1.1vw, 6.8px) !important;
+    line-height: 1 !important;
+    letter-spacing: -.06em !important;
+  }
+
+  .cashdrop-date {
+    font-size: clamp(4.7px, 1.02vw, 6.4px) !important;
+    line-height: 1 !important;
+    letter-spacing: -.06em !important;
+  }
+
+  .cashdrop-status {
+    width: calc(100% - 2px) !important;
+    min-height: 13px !important;
+    height: 13px !important;
+    padding: 1px !important;
+    gap: 1px !important;
+    font-size: clamp(4.5px, .98vw, 6px) !important;
+    line-height: 1 !important;
+    letter-spacing: -.055em !important;
+  }
+
+  .cashdrop-status i {
+    font-size: 6px !important;
+  }
+
+  .cashdrop-bottom-accent {
+    height: 4px !important;
+  }
+}
+
+@media screen and (max-width: 380px) {
+  .cashdrop-title {
+    font-size: 8.5px !important;
+  }
+
+  .cashdrop-table thead th {
+    font-size: 4.8px !important;
+  }
+
+  .th-content i {
+    font-size: 6px !important;
+  }
+
+  .cashdrop-phone-badge {
+    font-size: 4.4px !important;
+  }
+
+  .cashdrop-amount {
+    font-size: 4.8px !important;
+  }
+
+  .cashdrop-date {
+    font-size: 4.5px !important;
+  }
+
+  .cashdrop-status {
+    font-size: 4.2px !important;
+  }
+}
+
+
+/* ==========================================================
+   TYPOGRAPHY REFINEMENT — requested final polish
+   - Larger banner title
+   - Smaller, uniform status labels
+   - Lighter overall font weights
+   ========================================================== */
+
+/* General typography: keep emphasis, reduce excessive heaviness. */
+.cashdrop-title {
+  font-weight: 800 !important;
+}
+.cashdrop-title strong {
+  font-weight: 800 !important;
+}
+.cashdrop-table thead th {
+  font-weight: 700 !important;
+}
+.cashdrop-table tbody td {
+  font-weight: 600 !important;
+}
+.cashdrop-phone-badge {
+  font-weight: 700 !important;
+}
+.cashdrop-amount {
+  font-weight: 700 !important;
+}
+.cashdrop-date {
+  font-weight: 500 !important;
+}
+.cashdrop-status {
+  font-weight: 600 !important;
+}
+
+/* Compact portrait sizing based on the approved screenshot. */
+@media screen and (max-width: 1100px) {
+  .cashdrop-title {
+    font-size: clamp(11px, 2.9vw, 19px) !important;
+    font-weight: 800 !important;
+    letter-spacing: -.045em !important;
+  }
+
+  .cashdrop-title strong {
+    font-weight: 800 !important;
+  }
+
+  .cashdrop-table thead th {
+    font-weight: 650 !important;
+  }
+
+  .cashdrop-table tbody td {
+    font-weight: 550 !important;
+  }
+
+  .cashdrop-phone-badge {
+    font-weight: 700 !important;
+  }
+
+  .cashdrop-amount {
+    font-weight: 700 !important;
+  }
+
+  .cashdrop-date {
+    font-weight: 500 !important;
+  }
+
+  /* One fixed size for every status variant, regardless of label. */
+  .cashdrop-status,
+  .cashdrop-status.is-claimed,
+  .cashdrop-status.is-pending,
+  .cashdrop-status.is-expired {
+    width: calc(100% - 2px) !important;
+    min-width: 0 !important;
+    max-width: calc(100% - 2px) !important;
+    height: 13px !important;
+    min-height: 13px !important;
+    padding: 1px 2px !important;
+    gap: 2px !important;
+    font-size: 5.4px !important;
+    font-weight: 600 !important;
+    line-height: 1 !important;
+    letter-spacing: -.025em !important;
+    white-space: nowrap !important;
+  }
+
+  .cashdrop-status i {
+    flex: 0 0 auto !important;
+    font-size: 6px !important;
+    line-height: 1 !important;
+  }
+}
+
+@media screen and (max-width: 380px) {
+  .cashdrop-title {
+    font-size: 11px !important;
+  }
+
+  .cashdrop-status,
+  .cashdrop-status.is-claimed,
+  .cashdrop-status.is-pending,
+  .cashdrop-status.is-expired {
+    font-size: 5px !important;
+  }
+}
+
+
+/* Small final fit adjustment: only the requested text elements. */
+@media screen and (max-width: 1100px) {
+  /* "NOMOR TERPILIH" slightly smaller; keep CASHDROP as-is. */
+  .cashdrop-title > span {
+    font-size: .86em !important;
+    line-height: 1 !important;
+  }
+
+  /* Fit the longer pending label without changing other status labels. */
+  .cashdrop-status.is-pending > span {
+    font-size: 4.7px !important;
+    letter-spacing: -.035em !important;
+  }
+}
+
+@media screen and (max-width: 380px) {
+  .cashdrop-title > span {
+    font-size: .84em !important;
+  }
+
+  .cashdrop-status.is-pending > span {
+    font-size: 4.4px !important;
+  }
+}
+
+
+/* Targeted fixes based on the latest marked screenshot:
+   1) Fit the "Nomor WhatsApp" column heading inside its own cell.
+   2) Reduce only the "Menunggu Klaim" label so it sits comfortably
+      inside the orange pill without touching its edges. */
+@media screen and (max-width: 1100px) {
+  .cashdrop-table thead th:nth-child(2) {
+    font-size: 6.2px !important;
+    letter-spacing: -.055em !important;
+    padding-left: 1px !important;
+    padding-right: 1px !important;
+  }
+
+  .cashdrop-table thead th:nth-child(2) .th-content {
+    gap: 1px !important;
+  }
+
+  .cashdrop-table thead th:nth-child(2) .th-content i {
+    font-size: 6px !important;
+  }
+
+  .cashdrop-status.is-pending > span {
+    font-size: 4px !important;
+    letter-spacing: -.045em !important;
+  }
+
+  .cashdrop-status.is-pending {
+    gap: 1px !important;
+  }
+}
+
+@media screen and (max-width: 380px) {
+  .cashdrop-table thead th:nth-child(2) {
+    font-size: 5.7px !important;
+  }
+
+  .cashdrop-status.is-pending > span {
+    font-size: 3.7px !important;
+  }
+}
+
+
+/* FINAL TYPOGRAPHY TUNING — status badges and main banner title */
+@media screen and (max-width: 1100px) {
+  .cashdrop-title {
+    font-size: clamp(14px, 3.15vw, 22px) !important;
+    line-height: 1 !important;
+    letter-spacing: -.045em !important;
+    font-weight: 800 !important;
+    white-space: nowrap !important;
+  }
+
+  .cashdrop-title > span,
+  .cashdrop-title > strong {
+    font-size: 1em !important;
+  }
+
+  .cashdrop-status,
+  .cashdrop-status.is-claimed,
+  .cashdrop-status.is-pending,
+  .cashdrop-status.is-expired {
+    font-size: 4.8px !important;
+    font-weight: 600 !important;
+    letter-spacing: -.035em !important;
+    line-height: 1 !important;
+    gap: 1px !important;
+  }
+
+  .cashdrop-status i,
+  .cashdrop-status.is-claimed i,
+  .cashdrop-status.is-pending i,
+  .cashdrop-status.is-expired i {
+    font-size: 5.2px !important;
+    line-height: 1 !important;
+    flex: 0 0 auto !important;
+  }
+}
+
+@media screen and (max-width: 380px) {
+  .cashdrop-title {
+    font-size: 13px !important;
+  }
+
+  .cashdrop-status,
+  .cashdrop-status.is-claimed,
+  .cashdrop-status.is-pending,
+  .cashdrop-status.is-expired {
+    font-size: 4.5px !important;
+  }
+
+  .cashdrop-status i,
+  .cashdrop-status.is-claimed i,
+  .cashdrop-status.is-pending i,
+  .cashdrop-status.is-expired i {
+    font-size: 4.8px !important;
+  }
+}
+
+
+/* ==========================================================
+   REQUIRED SETTINGS UI STYLES
+   Restores the missing button styling and modal overlay.
+   The editor must NEVER appear in normal page flow.
+   ========================================================== */
+
+/* Gear button: outside and below the report card */
+.cashdrop-settings-outside {
+  display: flex !important;
+  justify-content: flex-end !important;
+  width: min(100%, 1500px) !important;
+  margin: 22px auto 0 !important;
+  padding: 0 4px !important;
+}
+
+.cashdrop-settings-outside .cashdrop-settings-trigger {
+  position: static !important;
+  transform: none !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 8px !important;
+  width: auto !important;
+  min-width: 42px !important;
+  height: 38px !important;
+  padding: 0 14px !important;
+  color: #fff !important;
+  background: #10213a !important;
+  border: 1px solid #c28b2d !important;
+  border-radius: 999px !important;
+  box-shadow: 0 4px 10px rgba(16,33,58,.12) !important;
+  font: 600 11px "Poppins", Arial, sans-serif !important;
+  cursor: pointer !important;
+}
+
+.cashdrop-settings-outside .cashdrop-settings-trigger i {
+  color: #f5b942 !important;
+  font-size: 15px !important;
+}
+
+.cashdrop-settings-outside .cashdrop-settings-trigger span {
+  display: inline !important;
+  color: #fff !important;
+  font: 600 11px "Poppins", Arial, sans-serif !important;
+  white-space: nowrap !important;
+}
+
+@media screen and (max-width: 1100px) {
+  .cashdrop-settings-outside {
+    margin-top: 20px !important;
+    padding-inline: 2px !important;
+  }
+
+  .cashdrop-settings-outside .cashdrop-settings-trigger {
+    height: 32px !important;
+    padding-inline: 12px !important;
+  }
+
+  .cashdrop-settings-outside .cashdrop-settings-trigger i {
+    font-size: 13px !important;
+  }
+
+  .cashdrop-settings-outside .cashdrop-settings-trigger span {
+    font-size: 10px !important;
+  }
+}
+
+/* Modal hidden by default; only shown after gear button click */
+.cashdrop-modal {
+  position: fixed !important;
+  z-index: 99999 !important;
+  inset: 0 !important;
+  display: none !important;
+  align-items: center !important;
+  justify-content: center !important;
+  padding: 14px !important;
+  overflow: auto !important;
+}
+
+.cashdrop-modal.is-open {
+  display: flex !important;
+}
+
+.cashdrop-modal-backdrop {
+  position: absolute !important;
+  inset: 0 !important;
+  background: rgba(5, 12, 23, .76) !important;
+  backdrop-filter: blur(3px);
+}
+
+.cashdrop-modal-panel {
+  position: relative !important;
+  z-index: 1 !important;
+  display: flex !important;
+  flex-direction: column !important;
+  width: min(100%, 680px) !important;
+  max-height: min(92vh, 900px) !important;
+  margin: auto !important;
+  overflow: hidden !important;
+  color: #172235 !important;
+  background: #f8fafc !important;
+  border: 1px solid rgba(255,255,255,.35) !important;
+  border-radius: 16px !important;
+  box-shadow: 0 22px 70px rgba(0,0,0,.35) !important;
+  font-family: "Poppins", Arial, sans-serif !important;
+}
+
+.cashdrop-modal-header {
+  display: flex !important;
+  align-items: flex-start !important;
+  justify-content: space-between !important;
+  gap: 14px !important;
+  padding: 16px 18px !important;
+  color: #fff !important;
+  background: #10213a !important;
+}
+
+.cashdrop-modal-header h2 {
+  margin: 0 !important;
+  color: #fff !important;
+  font: 700 17px/1.25 "Poppins", Arial, sans-serif !important;
+}
+
+.cashdrop-modal-header h2 i {
+  margin-right: 7px !important;
+  color: #f5b942 !important;
+}
+
+.cashdrop-modal-header p {
+  margin: 5px 0 0 !important;
+  color: #d6dfeb !important;
+  font: 400 11px/1.4 "Poppins", Arial, sans-serif !important;
+}
+
+.cashdrop-modal-close {
+  flex: 0 0 30px !important;
+  width: 30px !important;
+  height: 30px !important;
+  padding: 0 !important;
+  color: #fff !important;
+  background: rgba(255,255,255,.12) !important;
+  border: 0 !important;
+  border-radius: 50% !important;
+  font-size: 13px !important;
+}
+
+.cashdrop-settings-form {
+  display: flex !important;
+  flex-direction: column !important;
+  min-height: 0 !important;
+  overflow: hidden !important;
+  background: #f8fafc !important;
+}
+
+.cashdrop-settings-note {
+  flex: 0 0 auto !important;
+  margin: 11px 14px 4px !important;
+  padding: 9px 11px !important;
+  color: #604715 !important;
+  background: #fff3d6 !important;
+  border: 1px solid #f4dfb3 !important;
+  border-radius: 9px !important;
+  font: 500 10px/1.45 "Poppins", Arial, sans-serif !important;
+}
+
+.cashdrop-settings-note i {
+  margin-right: 5px !important;
+  color: #b17a19 !important;
+}
+
+.cashdrop-editor-rows {
+  flex: 1 1 auto !important;
+  min-height: 0 !important;
+  padding: 8px 14px 12px !important;
+  overflow-y: auto !important;
+  overscroll-behavior: contain;
+}
+
+.cashdrop-editor-card {
+  display: block !important;
+  min-width: 0 !important;
+  margin: 0 0 9px !important;
+  padding: 10px !important;
+  background: #fff !important;
+  border: 1px solid #dce3ec !important;
+  border-radius: 10px !important;
+}
+
+.cashdrop-editor-card legend {
+  float: none !important;
+  width: auto !important;
+  margin: 0 0 7px !important;
+  padding: 0 6px !important;
+  color: #10213a !important;
+  font: 700 11px/1.3 "Poppins", Arial, sans-serif !important;
+}
+
+.cashdrop-field {
+  display: block !important;
+  min-width: 0 !important;
+  margin: 0 0 8px !important;
+}
+
+.cashdrop-field:last-child { margin-bottom: 0 !important; }
+
+.cashdrop-field > span {
+  display: block !important;
+  margin: 0 0 4px !important;
+  color: #4b5563 !important;
+  font: 600 10px/1.3 "Poppins", Arial, sans-serif !important;
+}
+
+.cashdrop-field input,
+.cashdrop-field select {
+  display: block !important;
+  width: 100% !important;
+  min-height: 36px !important;
+  padding: 7px 9px !important;
+  color: #111827 !important;
+  background: #fff !important;
+  border: 1px solid #cbd5e1 !important;
+  border-radius: 7px !important;
+  outline: none !important;
+  font: 500 11px "Poppins", Arial, sans-serif !important;
+}
+
+.cashdrop-field input:focus,
+.cashdrop-field select:focus {
+  border-color: #c28b2d !important;
+  box-shadow: 0 0 0 2px rgba(245,185,66,.2) !important;
+}
+
+.cashdrop-editor-grid {
+  display: grid !important;
+  grid-template-columns: 1fr 1fr !important;
+  gap: 9px !important;
+}
+
+.cashdrop-modal-footer {
+  flex: 0 0 auto !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 10px !important;
+  padding: 10px 14px !important;
+  background: #fff !important;
+  border-top: 1px solid #e2e8f0 !important;
+}
+
+.cashdrop-modal-actions {
+  display: flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+}
+
+.cashdrop-reset-btn,
+.cashdrop-cancel-btn,
+.cashdrop-save-btn {
+  min-height: 34px !important;
+  padding: 7px 11px !important;
+  border-radius: 7px !important;
+  font: 600 10px "Poppins", Arial, sans-serif !important;
+  cursor: pointer !important;
+}
+
+.cashdrop-reset-btn {
+  color: #7b4c11 !important;
+  background: #fff8e9 !important;
+  border: 1px solid #ecd4a6 !important;
+}
+
+.cashdrop-cancel-btn {
+  color: #334155 !important;
+  background: #f1f5f9 !important;
+  border: 1px solid #dbe2ea !important;
+}
+
+.cashdrop-save-btn {
+  color: #111827 !important;
+  background: #f5b942 !important;
+  border: 1px solid #e2a52e !important;
+}
+
+.cashdrop-save-btn i,
+.cashdrop-reset-btn i { margin-right: 4px !important; }
+
+body.cashdrop-modal-open { overflow: hidden !important; }
+
+@media screen and (max-width: 520px) {
+  .cashdrop-modal { padding: 8px !important; }
+
+  .cashdrop-modal-panel {
+    width: 100% !important;
+    max-height: 94vh !important;
+    border-radius: 12px !important;
+  }
+
+  .cashdrop-modal-header { padding: 12px 13px !important; }
+  .cashdrop-modal-header h2 { font-size: 15px !important; }
+  .cashdrop-editor-rows { padding: 7px 10px 10px !important; }
+  .cashdrop-settings-note { margin-inline: 10px !important; }
+  .cashdrop-modal-footer { padding: 9px 10px !important; }
+
+  .cashdrop-reset-btn,
+  .cashdrop-cancel-btn,
+  .cashdrop-save-btn {
+    padding: 7px 8px !important;
+    font-size: 9px !important;
+  }
+}
+
+
+/* DEFINITIVE MOBILE STATUS LABEL OVERRIDE.
+   Target the actual second span inside each status pill.
+   Badge dimensions/colors are intentionally untouched. */
+@media (max-width: 1100px) {
+  .cashdrop-table tbody tr td:last-child .cashdrop-status > span,
+  .cashdrop-table tbody tr td:last-child .cashdrop-status span:last-child {
+    font-size: 3px !important;
+    font-family: Arial, sans-serif !important;
+    font-weight: 500 !important;
+    line-height: 1 !important;
+    letter-spacing: -0.12px !important;
+    white-space: nowrap !important;
+  }
+
+  .cashdrop-table tbody tr td:last-child .cashdrop-status > i,
+  .cashdrop-table tbody tr td:last-child .cashdrop-status i {
+    font-size: 3.2px !important;
+    line-height: 1 !important;
+    width: auto !important;
+    min-width: 0 !important;
+    margin: 0 !important;
+  }
+
+  .cashdrop-table tbody tr td:last-child .cashdrop-status {
+    gap: 1px !important;
+  }
+}
+
+@media (max-width: 380px) {
+  .cashdrop-table tbody tr td:last-child .cashdrop-status > span,
+  .cashdrop-table tbody tr td:last-child .cashdrop-status span:last-child {
+    font-size: 2.8px !important;
+  }
+
+  .cashdrop-table tbody tr td:last-child .cashdrop-status > i,
+  .cashdrop-table tbody tr td:last-child .cashdrop-status i {
+    font-size: 3px !important;
+  }
+}
